@@ -15,6 +15,8 @@ IMG_UEPB = BASE_DIR / "UEPB.png"
 IMG_ITABAIANA = BASE_DIR / "Itabaiana.png"
 IMG_SISTEMA_ANTIGO = BASE_DIR / "Sistema antigo.png"
 IMG_SISTEMA_NOVO = BASE_DIR / "Sistema novo.png"
+IMG_INICIO_ANTIGO = BASE_DIR / "inicio do sistema anterior.png"
+IMG_INICIO_NOVO = BASE_DIR / "inicio do sistema novo.png"
 
 st.set_page_config(
     page_title="TCC — Portal da Transparência de Itabaiana-PB",
@@ -290,10 +292,10 @@ def slide_objetivos(anchor=None):
              "consistência das funcionalidades e ao atendimento dos requisitos de transparência pública.")
     with c2:
         card("📌 Específicos",
-             "Analisar as limitações do antigo Portal da Transparência de Itabaiana-PB, apresentar a nova "
-             "arquitetura e as tecnologias adotadas, avaliar as melhorias implementadas e comparar as "
-             "duas versões do sistema quanto ao desempenho, às funcionalidades e à conformidade com os "
-             "princípios da transparência ativa.")
+             "Descrever a arquitetura da solução anterior, Apresentar o novo conjunto de tecnologias, "
+             "Analisar os recursos implementados para melhoria da experiência do "
+             "usuário, Avaliar as funcionalidades de visualização e exportação de dados e por fim "
+             "Comparar as duas versões de forma técnica.")
 
 def _pillar_svg():
     return ('<div class="pillar-graphic">'
@@ -350,6 +352,20 @@ def slide_requisitos(anchor=None):
              "• Interface reorganizada e padronizada<br>• Filtros avançados<br>• Visualizações gráficas<br>"
              "• Exportação em múltiplos formatos<br>• Melhor experiência do usuário")
 
+    if IMG_INICIO_ANTIGO.exists() or IMG_INICIO_NOVO.exists():
+        st.markdown("<br>", unsafe_allow_html=True)
+        c3, c4 = st.columns(2)
+        with c3:
+            if IMG_INICIO_ANTIGO.exists():
+                st.image(str(IMG_INICIO_ANTIGO), use_container_width=True)
+            st.markdown('<p style="text-align:center;font-size:.9rem;color:#666;">'
+                        'Tela inicial do portal antigo</p>', unsafe_allow_html=True)
+        with c4:
+            if IMG_INICIO_NOVO.exists():
+                st.image(str(IMG_INICIO_NOVO), use_container_width=True)
+            st.markdown('<p style="text-align:center;font-size:.9rem;color:#666;">'
+                        'Tela inicial do portal novo</p>', unsafe_allow_html=True)
+
 def slide_arquitetura(anchor=None):
     titulo("Arquitetura da Solução", anchor=anchor)
     texto("A solução foi desenvolvida com Next.js e React, integrando front-end e back-end em uma única "
@@ -371,10 +387,11 @@ def slide_arquitetura(anchor=None):
 
 def slide_desenvolvimento(anchor=None):
     titulo("Desenvolvimento", anchor=anchor)
-    texto("O desenvolvimento ocorreu entre fevereiro e abril de 2026, com a implementação de páginas "
-          "padronizadas para garantir consistência visual e funcional. Também foi desenvolvido um painel "
-          "administrativo, permitindo que servidores municipais gerenciem conteúdos e informações do "
-          "portal de forma autônoma, sem necessidade de intervenção técnica.")
+    texto("O desenvolvimento ocorreu entre fevereiro e abril de 2026. A avaliação dos resultados "
+          "apoiou-se em dois critérios. O primeiro foi a comparação funcional entre as duas versões do "
+          "portal, verificando o atendimento aos requisitos técnicos da Lei de Acesso à Informação e à "
+          "exigência de atualização em tempo real da Lei 131/2009. O segundo critério foi o desempenho,"
+          "medido pelo tempo de carregamento dos dados das tabelas nas duas versões do sistema")
 
 def slide_comparacao(anchor=None):
     titulo("Comparação entre os Sistemas", anchor=anchor)
