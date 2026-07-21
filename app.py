@@ -433,8 +433,8 @@ def slide_conclusao(anchor=None):
           "propostos</b>, proporcionando melhorias significativas no desempenho, na organização das "
           "informações e nas funcionalidades disponíveis.")
     st.markdown("<br>", unsafe_allow_html=True)
-    texto("A nova arquitetura reduziu o tempo médio de carregamento de aproximadamente <b>20 para 2 "
-          "segundos</b>, tornando o acesso às informações públicas mais eficiente e fortalecendo a "
+    texto("A nova arquitetura reduziu o tempo médio de carregamento de aproximadamente <b>8 segundos para 2 "
+          "milissegundo </b>, tornando o acesso às informações públicas mais eficiente e fortalecendo a "
           "<b>transparência ativa</b> do município.")
 
 def slide_referencias():
